@@ -45,25 +45,48 @@
           inherit toptop;
         };
 
-        apps.default = flake-utils.lib.mkApp {
-          drv = toptop;
-        };
-
-        devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            rustToolchain
-            pkg-config
-            openssl
-            dust
-            mesa-demos
-            iproute2
-            nethogs
-          ];
-
-          env = {
-            RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
+        apps = {
+          default = flake-utils.lib.mkApp {
+            drv = toptop;
+          };
+          gui = flake-utils.lib.mkApp {
+            drv = toptop;
+            exePath = "/bin/toptop-gui";
           };
         };
+
+        devShells.default = let
+          guiLibs = with pkgs; [
+            libxkbcommon
+            wayland
+            vulkan-loader
+            fontconfig
+            libGL
+            libx11
+            libxcursor
+            libxi
+            libxrandr
+          ];
+        in
+          pkgs.mkShell {
+            nativeBuildInputs = with pkgs; [
+              pkg-config
+            ];
+
+            buildInputs = with pkgs; [
+              rustToolchain
+              openssl
+              dust
+              mesa-demos
+              iproute2
+              nethogs
+            ] ++ guiLibs;
+
+            env = {
+              RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
+              LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath guiLibs;
+            };
+          };
       }
     );
 }

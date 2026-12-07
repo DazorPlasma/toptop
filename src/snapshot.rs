@@ -51,16 +51,26 @@ struct MetricPoint {
     values: [Option<f64>; 9],
 }
 
+/// Identifies one historical metric time series stored in [`MetricHistory`].
 #[derive(Clone, Copy)]
 pub enum MetricKind {
+    /// Overall CPU utilization percentage.
     Cpu = 0,
+    /// Physical RAM utilization percentage.
     Mem = 1,
+    /// Swap space utilization percentage.
     Swap = 2,
+    /// GPU core utilization percentage.
     Gpu = 3,
+    /// Dedicated GPU VRAM utilization percentage.
     GpuVram = 4,
+    /// Primary network interface receive throughput gradient percentage.
     NetRx = 5,
+    /// Primary network interface transmit throughput gradient percentage.
     NetTx = 6,
+    /// Aggregate disk read throughput gradient percentage.
     DiskRead = 7,
+    /// Aggregate disk write throughput gradient percentage.
     DiskWrite = 8,
 }
 

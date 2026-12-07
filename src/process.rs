@@ -299,9 +299,13 @@ pub struct ProcessInfo {
 /// Driver counters used across polls, plus per-engine rates used by grouped rows.
 #[derive(Clone, Default)]
 pub struct GpuProcessSample {
+    /// Cumulative busy time in nanoseconds per DRM engine.
     pub engine_ns: HashMap<String, u64>,
+    /// Reported hardware capacity multiplier per DRM engine.
     pub engine_capacity: HashMap<String, u64>,
+    /// Computed busy percentage per DRM engine over the latest interval.
     pub engine_percent: HashMap<String, f64>,
+    /// Whether any engine counter decreased relative to the previous sample.
     pub counter_regressed: bool,
 }
 

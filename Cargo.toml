@@ -6,16 +6,34 @@ license = "GPL-3.0-or-later"
 description = "modern CLI system monitor"
 readme = "README.md"
 repository = "https://github.com/DazorPlasma/toptop"
-homepage = "https://github.com/DazorPlasma/toptop"
 keywords = ["system-monitor", "tui", "cli", "linux", "btop"]
 categories = ["command-line-utilities", "system::monitoring"]
+
+[features]
+default = ["gui"]
+gui = ["dep:zgui", "dep:zgui-ui", "dep:zgui-ui-tokens"]
+
+[[bin]]
+name = "toptop"
+path = "src/main.rs"
+
+[[bin]]
+name = "toptop-gui"
+path = "src/bin/toptop-gui.rs"
+required-features = ["gui"]
 
 [dependencies]
 crossterm = "0.29.0"
 ratatui = "0.30.2"
 dlmalloc = { version = "0.2.14", features = ["global"] }
 rustix = { version = "1.1.4", features = ["fs", "process", "system"] }
+zgui = { version = "0.1.0", optional = true }
+zgui-ui = { version = "0.1.0", optional = true }
+zgui-ui-tokens = { version = "0.1.0", optional = true }
 
+
+[profile.dev.package."*"]
+opt-level = 2
 
 [profile.release]
 lto = true

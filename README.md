@@ -9,14 +9,31 @@
 - **Lightweight & Efficient**: Direct `/proc` and `sysfs` parsing with low CPU and memory footprint.
 
 In Processes, **GPU eng** is the busiest DRM engine's busy-time percentage over the polling interval. The calculation uses the driver's engine capacity when supplied. It is not the same as device-wide GPU utilization in the GPU tab. GPU measurements show N/A when the driver does not expose the required counter; zero means a measured idle interval.
+- **Dual Interface (TUI + Native GUI)**: Run in the terminal with Ratatui (`toptop`) or as a native GPU-accelerated desktop window powered by [`zgui`](https://github.com/zortax/zgui) (`toptop --gui` or `toptop-gui`).
 - **Snapshot Navigation**: Pause (`Space`) and scrub backwards/forwards through metric history.
+
+## Usage
+
+```bash
+# Terminal interface (default)
+toptop
+
+# Native desktop GUI (zgui)
+toptop --gui
+# or
+toptop-gui
+```
 
 ## Installation
 
 ### With Cargo
 
 ```bash
+# Full install (TUI + zgui desktop GUI)
 cargo install --path .
+
+# Lightweight TUI-only install (no GUI dependencies)
+cargo install --path . --no-default-features
 ```
 
 ### With Nix Flakes
