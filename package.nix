@@ -3,6 +3,7 @@
   rustPlatform,
   makeWrapper,
   pkg-config,
+  python3,
   dust,
   mesa-demos,
   iproute2,
@@ -42,6 +43,7 @@ in
     nativeBuildInputs = [
       makeWrapper
       pkg-config
+      python3
     ];
 
     buildInputs = guiLibs;

@@ -71,6 +71,7 @@
           pkgs.mkShell {
             nativeBuildInputs = with pkgs; [
               pkg-config
+              python3
             ];
 
             buildInputs = with pkgs; [
