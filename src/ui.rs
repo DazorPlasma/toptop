@@ -235,7 +235,7 @@ pub fn render_topbar(frame: &mut Frame, area: Rect, state: &TopbarState) {
         .title(Line::from(format!(" System Monitor{time_badge} ")).style(title_style))
         .title(
             Line::from(format!(" {datetime_str} "))
-                .fg(border)
+                .fg(Color::Rgb(255, 255, 255))
                 .alignment(Alignment::Right),
         );
 
